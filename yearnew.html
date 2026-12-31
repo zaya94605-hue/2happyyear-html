@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="my">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: #070914;
+      font-family: system-ui, -apple-system, sans-serif;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .bg-glow {
+      position: fixed;
+      inset: -15%;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(255, 77, 141, 0.36), transparent 45%),
+        radial-gradient(circle at 80% 20%, rgba(72, 202, 228, 0.34), transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(255, 209, 102, 0.3), transparent 50%),
+        radial-gradient(circle at 75% 75%, rgba(157, 78, 221, 0.34), transparent 45%);
+      animation: bgShift 12s ease-in-out infinite alternate;
+      pointer-events: none;
+      will-change: transform, filter;
+    }
+
+    @keyframes bgShift {
+      0% {
+        transform: translate3d(0, 0, 0) scale(1);
+        filter: hue-rotate(0deg);
+      }
+
+      100% {
+        transform: translate3d(-2%, 2%, 0) scale(1.08);
+        filter: hue-rotate(40deg);
+      }
+    }
+
+    canvas#fireworks {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .app {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 620px;
+      text-align: center;
+    }
+
+    .page {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      padding: 30px 22px;
+      border-radius: 24px;
+      background: rgba(12, 16, 36, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+      animation: fadePage 0.28s ease;
+    }
+
+    .page.active {
+      display: flex;
+    }
+
+    @keyframes fadePage {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-title {
+      font-size: clamp(2.6rem, 9vw, 4.6rem);
+      font-weight: 900;
+      line-height: 1.15;
+      background: linear-gradient(90deg, #ffd166, #ff5c8a, #48cae4, #c77dff, #80ed99);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: textShine 4s linear infinite;
+    }
+
+    @keyframes textShine {
+      to {
+        background-position: 200% center;
+      }
+    }
+
+    .btn-primary {
+      padding: 14px 34px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff5c8a, #ffd166);
+      color: #12121a;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-special {
+      padding: 14px 24px;
+      border: 2px solid #ff758f;
+      border-radius: 14px;
+      background: linear-gradient(90deg, #ff2a6d, #ff8fa3);
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .wish-text,
+    .special-text {
+      width: 100%;
+      padding: 20px;
+      border-radius: 16px;
+      font-size: 1.18rem;
+      line-height: 2;
+      white-space: pre-line;
+    }
+
+    .wish-text {
+      min-height: 140px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff7e6;
+    }
+
+    .special-text {
+      min-height: 180px;
+      background: rgba(255, 42, 109, 0.16);
+      border: 2px solid #ff758f;
+      color: #ffe3ea;
+    }
+
+    .nav-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 6px;
+    }
+
+    .btn-ghost {
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg-glow"></div>
+  <canvas id="fireworks"></canvas>
+  <div class="app">
+    <section class="page active" id="page1">
+      <h1 class="hero-title">Happy New Year</h1>
+      <button class="btn-primary" id="goPage2Btn" type="button">ဆုတောင်း</button>
+    </section>
+
+    <section class="page" id="page2">
+      <div class="wish-text" id="wishText"></div>
+      <button class="btn-special" id="goPage3Btn" type="button">အကြွေးမပေးတဲ့သူတွေအတွက် အထူးဆုတောင်း</button>
+      <div class="nav-row">
+        <button class="btn-ghost" id="backPage1Btn" type="button">ပထမစာမျက်နှာသို့</button>
+      </div>
+    </section>
+
+    <section class="page" id="page3">
+      <div class="special-text" id="specialText"></div>
+      <div class="nav-row">
+        <button class="btn-ghost" id="backPage2Btn" type="button">ဒုတိယစာမျက်နှာသို့</button>
+        <button class="btn-ghost" id="restartBtn" type="button">အစမှပြန်ကြည့်မယ်</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("fireworks");
+    const ctx = canvas.getContext("2d");
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.floor(window.innerWidth * dpr);
+      canvas.height = Math.floor(window.innerHeight * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+    const particles = [];
+    const MAX_PARTICLES = 420;
+    const colors = ["#ffd166", "#ff5c8a", "#48cae4", "#c77dff", "#80ed99", "#ff9f1c"];
+
+    function createFirework(x, y, count = 42) {
+      for (let i = 0; i < count; i++) {
+        if (particles.length >= MAX_PARTICLES) particles.shift();
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.16;
+        const speed = Math.random() * 4.6 + 1.4;
+        particles.push({
+          x, y,
+          px: x, py: y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          decay: Math.random() * 0.018 + 0.013,
+          color: colors[(Math.random() * colors.length) | 0],
+          size: Math.random() * 2.2 + 1.2
+        });
+      }
+    }
+
+    function loopFireworks() {
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.fillStyle = "rgba(0, 0, 0, 0.22)";
+      ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
+      ctx.globalCompositeOperation = "lighter";
+      ctx.lineCap = "round";
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.px = p.x;
+        p.py = p.y;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.045;
+        p.vx *= 0.99;
+        p.alpha -= p.decay;
+
+        if (p.alpha <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+
+        ctx.globalAlpha = p.alpha;
+        ctx.strokeStyle = p.color;
+        ctx.lineWidth = p.size;
+        ctx.beginPath();
+        ctx.moveTo(p.px, p.py);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      }
+
+      requestAnimationFrame(loopFireworks);
+    }
+
+    setInterval(() => {
+      createFirework(
+        Math.random() * window.innerWidth * 0.8 + window.innerWidth * 0.1,
+        Math.random() * window.innerHeight * 0.45 + window.innerHeight * 0.08,
+        38
+      );
+    }, 1050);
+
+    document.addEventListener("click", (e) => {
+      if (e.target.tagName !== "BUTTON") {
+        createFirework(e.clientX, e.clientY, 36);
+      }
+    });
+
+    createFirework(window.innerWidth * 0.5, window.innerHeight * 0.28, 48);
+    loopFireworks();
+
+    const pages = {
+      1: document.getElementById("page1"),
+      2: document.getElementById("page2"),
+      3: document.getElementById("page3")
+    };
+
+    function showPage(num) {
+      Object.values(pages).forEach((p) => p.classList.remove("active"));
+      pages[num].classList.add("active");
+      createFirework(window.innerWidth * 0.5, window.innerHeight * 0.3, 52);
+    }
+    function typeText(el, text, speed = 42) {
+      if (el._timer) clearInterval(el._timer);
+      el.textContent = "";
+      let i = 0;
+      el._timer = setInterval(() => {
+        el.textContent += text.charAt(i);
+        i++;
+        if (i >= text.length) clearInterval(el._timer);
+      }, speed);
+    }
+
+    const page2Text =
+      "နှစ်သစ်မှစ၍ အစစအရာရာအဆင်ပြေချောမွေ့နိုင်ပါစေ။\n" +
+      "ရည်မှန်းထားတဲ့ ပန်းတိုင်တွေလည်း ရောက်ရှိကြပါစေ။\n" +
+      "စိတ်၏ချမ်းသာခြင်း၊ ကိုယ်၏ချမ်းသာခြင်း ရှိကြပါစေ။";
+
+    const page3Text =
+      "အကြွေးမပေးတဲ့သူ၊ နှစ်ဟောင်းမှာ အကြွေးကျန်တဲ့သူတွေ\n" +
+      "တစ်သက်လုံး လင်မရကြပါစေနဲ့၊\n" +
+      "အိပ်ရင်လည်း ဖက်အိပ်ရမယ့်သူ မရတဲ့အတွက်\n" +
+      "တစ်သက်လုံး ငှက်ပျောတုံးနဲ့ပဲ ဖက်အိပ်ရပါစေ 😂😂😂";
+
+    document.getElementById("goPage2Btn").addEventListener("click", () => {
+      showPage(2);
+      typeText(document.getElementById("wishText"), page2Text, 42);
+    });
+
+    document.getElementById("goPage3Btn").addEventListener("click", () => {
+      showPage(3);
+      typeText(document.getElementById("specialText"), page3Text, 40);
+    });
+
+    document.getElementById("backPage1Btn").addEventListener("click", () => showPage(1));
+    document.getElementById("backPage2Btn").addEventListener("click", () => {
+      showPage(2);
+      typeText(document.getElementById("wishText"), page2Text, 20);
+    });
+    document.getElementById("restartBtn").addEventListener("click", () => showPage(1));
+  </script>
+</body>
+
+</html>
